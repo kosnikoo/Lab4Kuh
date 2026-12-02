@@ -1,0 +1,43 @@
+<Window x:Class="Lab4Kuh.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар" Height="570" Width="500" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <StackPanel x:Name="IdPanel" Visibility="Collapsed">
+                    <TextBlock Text="ID товара"/>
+                    <TextBox x:Name="IdBox" IsReadOnly="True" Margin="0,3,0,10"/>
+                </StackPanel>
+                <TextBlock Text="Артикул"/>
+                <TextBox x:Name="ArticleBox" Margin="0,3,0,10"/>
+                <TextBlock Text="Название товара"/>
+                <ComboBox x:Name="NameBox" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,3,0,10"/>
+                <TextBlock Text="Категория"/>
+                <ComboBox x:Name="CategoryBox" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,3,0,10"/>
+                <TextBlock Text="Производитель"/>
+                <ComboBox x:Name="ManufacturerBox" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,3,0,10"/>
+                <TextBlock Text="Поставщик"/>
+                <ComboBox x:Name="SupplierBox" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,3,0,10"/>
+                <TextBlock Text="Единица измерения"/>
+                <TextBox x:Name="UnitBox" Margin="0,3,0,10"/>
+                <TextBlock Text="Цена"/>
+                <TextBox x:Name="PriceBox" Margin="0,3,0,10"/>
+                <TextBlock Text="Количество на складе"/>
+                <TextBox x:Name="CountBox" Margin="0,3,0,10"/>
+                <TextBlock Text="Скидка (%)"/>
+                <TextBox x:Name="DiscountBox" Margin="0,3,0,10"/>
+                <TextBlock Text="Описание"/>
+                <TextBox x:Name="DescriptionBox" Height="65" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,3,0,10"/>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Сохранить" Width="100" Margin="0,0,8,0" IsDefault="True" Click="Save_Click"/>
+            <Button Content="Отмена" Width="90" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
